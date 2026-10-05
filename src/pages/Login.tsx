@@ -25,7 +25,9 @@ export default function Login() {
         title: 'Login successful',
         description: 'Welcome back!',
       });
-      navigate('/dashboard');
+      const storedUser = localStorage.getItem('auth_user');
+      const loggedInUser = storedUser ? JSON.parse(storedUser) : null;
+      navigate(loggedInUser?.role === 'organiser' ? '/tournaments' : '/dashboard');
     } catch (error: any) {
       toast({
         title: 'Login failed',
@@ -43,7 +45,7 @@ export default function Login() {
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl font-bold text-center">Welcome Back</CardTitle>
           <CardDescription className="text-center">
-            Admin login for UBI Smashers
+            Sign in as an administrator or tournament organiser.
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>

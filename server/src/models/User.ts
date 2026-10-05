@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 export interface IUser extends Document {
   email: string;
   password: string;
-  role: 'admin' | 'member';
+  role: 'admin' | 'organiser' | 'member';
   memberId?: mongoose.Types.ObjectId;
   refreshToken?: string;
   mustChangePassword: boolean; // Flag for first login password change
@@ -31,7 +31,7 @@ const userSchema = new Schema<IUser>(
     },
     role: {
       type: String,
-      enum: ['admin', 'member'],
+      enum: ['admin', 'organiser', 'member'],
       default: 'member',
     },
     memberId: {

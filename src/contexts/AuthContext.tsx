@@ -4,7 +4,7 @@ import { createApiClient } from "@/lib/api";
 interface User {
   id: string;
   email: string;
-  role: "admin" | "member";
+  role: "admin" | "organiser" | "member";
   memberId?: string;
 }
 
@@ -13,7 +13,7 @@ interface MemberProfile {
   id?: string;
   name: string;
   email?: string;
-  role?: "admin" | "member";
+  role?: "admin" | "organiser" | "member";
 }
 
 interface AuthContextType {

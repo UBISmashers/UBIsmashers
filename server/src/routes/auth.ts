@@ -22,19 +22,19 @@ router.post('/login', async (req: Request, res: Response) => {
     const validatedData = loginSchema.parse(req.body);
 
     const user = await User.findOne({ email: validatedData.email }).select('+password');
-    if (!user || user.role !== 'admin') {
-      return res.status(401).json({ error: 'Invalid admin credentials' });
+    if (!user || (user.role !== 'admin' && user.role !== 'organiser')) {
+      return res.status(401).json({ error: 'Invalid credentials' });
     }
 
     const isPasswordValid = await user.comparePassword(validatedData.password);
     if (!isPasswordValid) {
-      return res.status(401).json({ error: 'Invalid admin credentials' });
+      return res.status(401).json({ error: 'Invalid credentials' });
     }
 
     const accessToken = generateAccessToken({
       userId: user._id.toString(),
       email: user.email,
-      role: 'admin',
+      role: user.role,
     });
 
     const member = await Member.findOne({ userId: user._id });
@@ -45,7 +45,7 @@ router.post('/login', async (req: Request, res: Response) => {
       user: {
         id: user._id,
         email: user.email,
-        role: 'admin',
+        role: user.role,
         memberId: member?._id,
       },
     });

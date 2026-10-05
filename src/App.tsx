@@ -117,7 +117,7 @@ const App = () => (
             <Route
               path="/tournaments"
               element={
-                <ProtectedRoute requireAdmin>
+                <ProtectedRoute requireAdmin allowOrganiser>
                   <Tournaments />
                 </ProtectedRoute>
               }

@@ -4,9 +4,10 @@ import { useAuth } from '@/contexts/AuthContext';
 interface ProtectedRouteProps {
   children: React.ReactNode;
   requireAdmin?: boolean;
+  allowOrganiser?: boolean;
 }
 
-export function ProtectedRoute({ children, requireAdmin = false }: ProtectedRouteProps) {
+export function ProtectedRoute({ children, requireAdmin = false, allowOrganiser = false }: ProtectedRouteProps) {
   const { isAuthenticated, user, isLoading } = useAuth();
 
   if (isLoading) {
@@ -21,8 +22,13 @@ export function ProtectedRoute({ children, requireAdmin = false }: ProtectedRout
     return <Navigate to="/admin-login" replace />;
   }
 
-  if (requireAdmin && user?.role !== 'admin') {
-    return <Navigate to="/dashboard" replace />;
+  const hasAccess = user?.role === 'admin' || (allowOrganiser && user?.role === 'organiser');
+  if (requireAdmin && !hasAccess) {
+    return <Navigate to={user?.role === 'organiser' ? '/tournaments' : '/dashboard'} replace />;
+  }
+
+  if (!requireAdmin && user?.role === 'organiser') {
+    return <Navigate to="/tournaments" replace />;
   }
 
   return <>{children}</>;

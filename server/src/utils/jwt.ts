@@ -7,7 +7,7 @@ const JWT_EXPIRES_IN: SignOptions['expiresIn'] =
 export interface TokenPayload {
   userId: string;
   email: string;
-  role: 'admin';
+  role: 'admin' | 'organiser';
 }
 
 export const generateAccessToken = (payload: TokenPayload): string => {

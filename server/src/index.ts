@@ -7,14 +7,20 @@ dotenv.config();
 
 const PORT = process.env.PORT || 5000;
 
-// Initialize admin account
-const initializeAdmin = async () => {
+// Initialize management accounts from environment configuration.
+const initializeManagementAccounts = async () => {
   try {
     const { User } = await import('./models/User.js');
     const { Member } = await import('./models/Member.js');
     
-    const ADMIN_EMAIL = 'ubismashers0@gmail.com';
-    const ADMIN_PASSWORD = 'Mani2495';
+    const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+    const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+    const ORGANISER_EMAIL = process.env.ORGANISER_EMAIL;
+    const ORGANISER_PASSWORD = process.env.ORGANISER_PASSWORD;
+
+    if (!ADMIN_EMAIL || !ADMIN_PASSWORD || !ORGANISER_EMAIL || !ORGANISER_PASSWORD) {
+      throw new Error('ADMIN_EMAIL, ADMIN_PASSWORD, ORGANISER_EMAIL, and ORGANISER_PASSWORD must be configured');
+    }
     
     // Check if admin user exists
     let adminUser = await User.findOne({ email: ADMIN_EMAIL });
@@ -71,10 +77,24 @@ const initializeAdmin = async () => {
       adminUser.memberId = adminMember._id;
       await adminUser.save();
     }
+
+    let organiserUser = await User.findOne({ email: ORGANISER_EMAIL.toLowerCase() });
+    if (!organiserUser) {
+      organiserUser = await User.create({
+        email: ORGANISER_EMAIL,
+        password: ORGANISER_PASSWORD,
+        role: 'organiser',
+        mustChangePassword: false,
+      });
+      console.log('Organiser account created');
+    } else if (organiserUser.role !== 'organiser') {
+      organiserUser.role = 'organiser';
+      await organiserUser.save();
+    }
     
     console.log('✅ Admin account verified and ready');
   } catch (error) {
-    console.error('Error initializing admin:', error);
+    console.error('Error initializing management accounts:', error);
   }
 };
 
@@ -82,7 +102,7 @@ const initializeAdmin = async () => {
 const startServer = async () => {
   try {
     await connectDB();
-    await initializeAdmin();
+    await initializeManagementAccounts();
     app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`);
       console.log(`📡 API available at http://localhost:${PORT}/api`);

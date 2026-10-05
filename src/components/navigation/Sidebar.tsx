@@ -39,7 +39,9 @@ export function Sidebar({ className }: SidebarProps) {
           { to: "/joining-requests", icon: UserPlus, label: "Joining Requests" },
           { to: "/tournaments", icon: Trophy, label: "Tournaments" },
         ]
-      : []),
+      : user?.role === "organiser"
+        ? [{ to: "/tournaments", icon: Trophy, label: "Tournaments" }]
+        : []),
   ];
 
   return (
@@ -82,9 +84,11 @@ export function Sidebar({ className }: SidebarProps) {
       </nav>
 
       {/* Settings at bottom */}
-      <div className="px-3 py-4 border-t border-sidebar-border">
-        <NavItem to="/settings" icon={Settings} label="Settings" collapsed={collapsed} />
-      </div>
+      {user?.role !== "organiser" && (
+        <div className="px-3 py-4 border-t border-sidebar-border">
+          <NavItem to="/settings" icon={Settings} label="Settings" collapsed={collapsed} />
+        </div>
+      )}
     </aside>
   );
 }

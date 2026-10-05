@@ -32,7 +32,7 @@ import {
 
 const router = express.Router();
 
-router.use(authenticate, authorize("admin"));
+router.use(authenticate, authorize("admin", "organiser"));
 
 router.get("/config", getTournamentConfig);
 router.patch("/config", updateTournamentConfig);

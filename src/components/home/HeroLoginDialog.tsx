@@ -38,7 +38,9 @@ export default function HeroLoginDialog({
       onOpenChange(false);
       setEmail("");
       setPassword("");
-      navigate("/dashboard");
+      const storedUser = localStorage.getItem("auth_user");
+      const loggedInUser = storedUser ? JSON.parse(storedUser) : null;
+      navigate(loggedInUser?.role === "organiser" ? "/tournaments" : "/dashboard");
     } catch (error: any) {
       toast.error("Login failed", {
         description: error.message || "Invalid email or password",
@@ -52,8 +54,8 @@ export default function HeroLoginDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Admin Login</DialogTitle>
-          <DialogDescription>Sign in to manage UBI Smashers.</DialogDescription>
+          <DialogTitle>Management Login</DialogTitle>
+          <DialogDescription>Sign in as an administrator or tournament organiser.</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleLoginSubmit} className="space-y-4">
           <div className="space-y-2 text-left">
