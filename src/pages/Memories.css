@@ -1,0 +1,46 @@
+.memories-page { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 clamp(.25rem, 2vw, 1.5rem) 4rem; overflow: hidden; }
+.memories-hero { position: relative; overflow: hidden; padding: clamp(2rem, 5vw, 4rem) 1.5rem; margin-bottom: clamp(2rem, 5vw, 4rem); text-align: center; border: 1px solid hsl(var(--border)); border-radius: 1.5rem; background: radial-gradient(ellipse at 50% 0%, hsl(var(--primary) / .10), transparent 65%), hsl(var(--card)); }
+.memories-hero-icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0 auto 1rem; color: hsl(var(--primary)); background: hsl(var(--secondary)); border-radius: 1rem; }
+.memories-eyebrow { margin: 0 0 .5rem; color: hsl(var(--primary)); font-size: .7rem; font-weight: 700; letter-spacing: .16em; }
+.memories-hero h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.memories-hero > p:last-child { max-width: 38rem; margin: .65rem auto 0; color: hsl(var(--muted-foreground)); font-size: clamp(.95rem, 2vw, 1.1rem); }
+.memories-section { margin-top: clamp(2rem, 5vw, 4rem); min-width: 0; }
+.memories-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.25rem; }
+.memories-section-heading h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); }
+.memories-section-heading p:last-child { margin: .4rem 0 0; color: hsl(var(--muted-foreground)); }
+.memories-carousel-controls { display: flex; gap: .5rem; flex: 0 0 auto; }
+.memories-carousel-controls button,.memories-lightbox-nav,.memories-lightbox-close { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; color: hsl(var(--foreground)); background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 50%; cursor: pointer; transition: background .2s, color .2s; }
+.memories-carousel-controls button:hover:not(:disabled),.memories-lightbox button:hover { color: hsl(var(--primary-foreground)); background: hsl(var(--primary)); }
+.memories-carousel-controls button:disabled { opacity: .4; cursor: not-allowed; }
+.memories-carousel-controls button:focus-visible,.memories-gallery-item:focus-visible,.memories-lightbox button:focus-visible,.memories-champion-rail:focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; }
+.memories-champion-rail { display: flex; gap: 1rem; overflow-x: auto; padding: .25rem .2rem 1rem; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: hsl(var(--primary) / .4) transparent; }
+.memories-champion-card { flex: 0 0 min(100%, 34rem); min-width: 0; padding: 1rem; border: 1px solid hsl(var(--border)); border-radius: 1rem; background: linear-gradient(135deg, hsl(var(--card)), hsl(var(--secondary) / .5)); box-shadow: var(--shadow-md); scroll-snap-align: start; }
+.memories-champion-meta { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.memories-category { padding: .35rem .65rem; color: #825b0a; background: #fef3c7; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+.memories-tournament { margin: .7rem 0; color: hsl(var(--muted-foreground)); font-size: .85rem; }
+.memories-champion-photo { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: hsl(var(--muted)); border-radius: .7rem; }
+.memories-champion-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.memories-year { position: absolute; right: .7rem; bottom: .7rem; padding: .25rem .55rem; color: #684b0a; background: #fde68a; border-radius: 999px; font-size: .75rem; font-weight: 800; }
+.memories-winners { padding: .8rem .15rem .15rem; }
+.memories-winner-label { color: hsl(var(--muted-foreground)); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.memories-winners h3 { margin: .1rem 0 0; font-size: clamp(1.45rem, 3vw, 1.8rem); }
+.memories-image-fallback { display: grid; place-content: center; justify-items: center; gap: .5rem; width: 100%; height: 100%; color: hsl(var(--muted-foreground)); }
+.memories-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(6.8rem, 19vw, 13rem); gap: .65rem; }
+.memories-gallery-item { position: relative; overflow: hidden; min-width: 0; padding: 0; border: 0; border-radius: .8rem; background: hsl(var(--muted)); cursor: zoom-in; }
+.memories-gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.memories-team-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: hsl(var(--muted-foreground)); background: hsl(var(--muted)); }
+.memories-team-fallback svg { width: 1.5rem; height: 1.5rem; }
+.memories-gallery-item-0,.memories-gallery-item-5 { grid-row: span 2; }
+.memories-gallery-item-2 { grid-column: span 2; }
+@media (hover: hover) and (pointer: fine) { .memories-gallery-item:hover img { transform: scale(1.04); } }
+.memories-lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; background: rgb(5 15 12 / .92); }
+.memories-lightbox-panel { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .75rem; width: min(100%, 76rem); }
+.memories-lightbox-panel > img { grid-column: 2; grid-row: 1; display: block; max-width: 100%; width: auto; height: min(78vh, 55rem); margin: auto; object-fit: contain; border-radius: .5rem; }
+.memories-lightbox-close { position: absolute; top: -3.25rem; right: 0; color: white; background: #ffffff1c; border-color: #ffffff50; }
+.memories-lightbox-nav { color: white; background: #ffffff1c; border-color: #ffffff50; }
+.memories-lightbox-prev { grid-column: 1; grid-row: 1; }.memories-lightbox-next { grid-column: 3; grid-row: 1; }
+.memories-lightbox-panel > p { grid-column: 1 / -1; margin: .15rem 0 0; color: white; text-align: center; font-size: .85rem; }
+@media (min-width: 640px) { .memories-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(9rem, 18vw, 15rem); gap: .9rem; } .memories-gallery-item-2 { grid-column: auto; } .memories-gallery-item-3 { grid-column: span 2; } .memories-champion-rail { gap: 1.25rem; } }
+@media (min-width: 1024px) { .memories-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(10rem, 15vw, 14rem); gap: 1rem; } .memories-gallery-item-3 { grid-column: auto; } .memories-champion-card { flex-basis: min(48%, 35rem); padding: 1.2rem; } }
+@media (max-width: 480px) { .memories-page { padding-right: 0; padding-left: 0; } .memories-hero { margin-right: .25rem; margin-left: .25rem; border-radius: 1rem; } .memories-section-heading { align-items: center; } .memories-section-heading p:last-child { max-width: 27rem; font-size: .9rem; } .memories-champion-card { flex-basis: 88%; padding: .8rem; } .memories-gallery { gap: .5rem; grid-auto-rows: clamp(6.25rem, 24vw, 8rem); } .memories-gallery-item { border-radius: .6rem; } .memories-lightbox-panel { grid-template-columns: 2.35rem minmax(0, 1fr) 2.35rem; gap: .35rem; } .memories-lightbox-nav { width: 2.25rem; height: 2.25rem; } .memories-lightbox-panel > img { height: min(72vh, 45rem); } }
+@media (prefers-reduced-motion: reduce) { .memories-gallery-item img,.memories-carousel-controls button { transition: none; } .memories-champion-rail { scroll-behavior: auto; } }

@@ -13,6 +13,7 @@ import {
   BadgeDollarSign,
   UserPlus,
   Trophy,
+  Images,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ export function Sidebar({ className }: SidebarProps) {
     { to: "/expenses", icon: DollarSign, label: "Expenses" },
     { to: "/members", icon: Users, label: "Members" },
     { to: "/reports", icon: BarChart3, label: "Reports" },
+    { to: "/memories", icon: Images, label: "Memories" },
     ...(user?.role === "admin"
       ? [
           { to: "/joining-fees", icon: BadgeDollarSign, label: "Advance" },
